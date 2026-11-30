@@ -1767,7 +1767,7 @@ export function unit_to_string (unit)
 
         case COORD_Unit.KM3 :
 
-            return "1000 Kilometers (10^3km)"
+            return "1000 km"
 
         case COORD_Unit.RS :
 
