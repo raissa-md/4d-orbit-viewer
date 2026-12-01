@@ -7,7 +7,7 @@ import { V_Tooltip } from './UI.jsx';
 import * as THREE from "three";
 import play_icon from './images/play_icon.png'
 import pause_icon from './images/pause_icon.png'
-import help_icon from './images/help_icon.png' ;
+import { help_icon } from './icon_bar.jsx'
 import { TT_BGCOLOR } from './constants.js'
 import Icon_Bar  from './icon_bar.jsx'
 import Target_Bar from './target_bar.jsx'

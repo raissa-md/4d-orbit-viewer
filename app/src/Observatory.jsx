@@ -1075,7 +1075,7 @@ class Options extends React.Component
                     </V_Tooltip>
                     <Color_Select
                         color={this.props.bgcolor}
-                        update_color={this.props.update_bg_color}
+                        update_color={(c) => {this.props.update_bg_color(c.hex) ; this.forceUpdate()}}
                        />
                 </div>
                 <div className='grid-row op-text grid-col-span'>                    
@@ -1115,7 +1115,7 @@ class Options extends React.Component
                         anchor_point="left"
                         offset="200px"
                         background={TT_BGCOLOR}                            
-                        text={`Select a color to use for the background (sky).`}
+                        text={`Select a color to use for the bowshock.`}
                         >
                         Set Bowshock Color
                     </V_Tooltip>
@@ -2153,7 +2153,7 @@ class Base_Layout extends React.Component
         document.documentElement.style.setProperty("--txt_color", V3DSpace.text_color)
 
         document.getElementById('bg').style.backgroundColor = hex
-        
+
         this.setState ({bgcolor: hex}) ;
         }
 
