@@ -1,10 +1,10 @@
 /* eslint-disable no-useless-constructor */
 import React, { useState } from 'react' 
-import { saveAs } from 'file-saver' ;
+import { saveAs } from 'file-saver' 
 //import {message} from "antd" ;
 //import {DatePicker, TimePicker } from "antd";
 //import {Space} from "antd" ;
-import {Button} from "antd" ;
+import {Button} from "antd" 
 //import {Radio} from "antd" ;
 //import { Menu, Dropdown } from 'antd';
 //import { Modal } from 'antd';
@@ -12,25 +12,26 @@ import { Typography } from 'antd';
 //import { Divider } from 'antd';
 import { DownSquareOutlined, UpSquareOutlined } from '@ant-design/icons'
 import moment from 'moment'
-import Display_Manager from './Orbit_Display.jsx';
-import { SketchPicker } from 'react-color';
-import { CirclePicker } from 'react-color';
+import Display_Manager from './Orbit_Display.jsx'
+import { SketchPicker } from 'react-color'
+import { CirclePicker } from 'react-color'
 //import { Input } from 'antd';
-import { Slider } from 'antd';
-import { InputNumber } from 'antd';
-import { Switch } from 'antd';
-import { chooser_help, transport_help, main_help,orbit_data_header, orbit_data_footer } from './help_text.js';
-import { sprintf } from 'sprintf-js' ;
-import ReactMarkdown from 'react-markdown' ;
-import remarkGfm from 'remark-gfm' ;
-import properties from './properties.txt' ;
+import { Slider } from 'antd'
+import { InputNumber } from 'antd'
+import { Switch } from 'antd'
+import { chooser_help, transport_help, main_help,orbit_data_header, orbit_data_footer } from './help_text.js'
+import { sprintf } from 'sprintf-js' 
+import ReactMarkdown from 'react-markdown' 
+import remarkGfm from 'remark-gfm' 
+import rehypeRaw from 'rehype-raw'
+import properties from './properties.txt' 
 import { V_Modal } from './UI.jsx'
 import { V_Checkbox } from './UI.jsx'
 import { V_Radio_Button } from './UI.jsx'
 import { V_Button } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
-import Message_Queue from './message_box.jsx';
-import { REF_FRAME } from './Orbit.js';
+import Message_Queue from './message_box.jsx'
+import { REF_FRAME } from './Orbit.js'
 import { ENT_type } from './entity_manager.js'
 import { DATA_Format } from './entity_manager.js'
 import { DATA_Source } from './entity_manager.js'
@@ -2194,6 +2195,7 @@ class Base_Layout extends React.Component
                     <ReactMarkdown 
                         children={text} 
                         remarkPlugins={[remarkGfm]}
+                        rehypePlugins={[rehypeRaw]}
                         /> 
                 </div> ;
 
