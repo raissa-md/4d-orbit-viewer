@@ -4,9 +4,9 @@ export const BUILD = "0-2026.11.30.2318"
 export const BUILD_DATE = "November 30, 2026"
 // Use npm run build to build
 
-export const SSC_WS_ACCESS = 'https://sscweb-dev.sci.gsfc.nasa.gov/'
+// export const SSC_WS_ACCESS = 'https://sscweb-dev.sci.gsfc.nasa.gov/'
 // use https://sscweb-dev.sci.gsfc.nasa.gov/4dorbit/
-// export const SSC_WS_ACCESS = 'https://sscweb.gsfc.nasa.gov/'
+export const SSC_WS_ACCESS = 'https://sscweb.gsfc.nasa.gov/'
 // use "https://sscweb.gsfc.nasa.gov/test3017/4dorbit/"
 
 export const MIN_SCREEN_X = 480
