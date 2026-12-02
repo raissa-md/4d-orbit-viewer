@@ -3,29 +3,8 @@ import { V_Button } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
 import { V_Dropdown } from './UI.jsx'
 
-import help_icon from './images/help_icon.png'
 import nasa_logo from './images/nasa-logo-96.png'
 import spdf_icon from './images/SPDF_worm_logo_blue2.png'
-import menu_icon from './images/menu_icon.png'
-import export_icon from './images/export_icon.png'
-import screenshot_icon from './images/screenshot_icon.png'
-import record_icon from './images/record_btn.png'
-import record_rdy_icon from './images/record_rdy_btn.png'
-import options_icon from './images/options_icon.png'
-//import coord_icon from './images/coordinate_icon.png'
-import bookmark_icon from './images/bookmark_icon.png'
-
-import GEO_coord_icon from './images/GEO_coord_sys.png'
-import SM_coord_icon from './images/SM_coord_sys.png'
-import GSM_coord_icon from './images/GSM_coord_sys.png'
-import GEI_coord_icon from './images/GEI_coord_sys.png'
-import J2000_coord_icon from './images/J2000_coord_sys.png'
-import GSE_coord_icon from './images/GSE_coord_sys.png'
-import HEE_coord_icon from './images/HEE_coord_sys.png'
-import HAE_coord_icon from './images/HAE_coord_sys.png'
-import SSE_coord_icon from './images/SSE_coord_sys.png'
-import MSO_coord_icon from './images/MSO_coord_sys.png'
-import { coord_system_to_key } from './Orbit.js'
 
 import { MIN_SCREEN_X_COMB } from './constants.js'
 import { TOP_BUTTON_STYLE } from './constants.js'
@@ -34,6 +13,26 @@ import { TT_BGCOLOR } from './constants.js'
 import { TITLE } from './constants.js'
 import { BUILD } from './constants.js'
 import { V3DSpace } from './App';
+
+export const record_rdy_icon = `${import.meta.env.BASE_URL}icons/record_rdy_btn.png`
+export const record_icon = `${import.meta.env.BASE_URL}icons/record_btn.png`
+export const options_icon = `${import.meta.env.BASE_URL}icons/options_icon.png`
+export const screenshot_icon = `${import.meta.env.BASE_URL}icons/screenshot_icon.png`
+export const help_icon = `${import.meta.env.BASE_URL}icons/help_icon.png`
+export const menu_icon = `${import.meta.env.BASE_URL}icons/menu_icon.png`
+export const bookmark_icon = `${import.meta.env.BASE_URL}icons/bookmark_icon.png`
+export const export_icon = `${import.meta.env.BASE_URL}icons/export_icon.png`
+export const GEO_coord_icon = `${import.meta.env.BASE_URL}icons/GEO_coord_sys.png`
+export const SM_coord_icon = `${import.meta.env.BASE_URL}icons/SM_coord_sys.png`
+export const GSM_coord_icon = `${import.meta.env.BASE_URL}icons/GSM_coord_sys.png`
+export const GEI_coord_icon = `${import.meta.env.BASE_URL}icons/GEI_coord_sys.png`
+export const J2000_coord_icon = `${import.meta.env.BASE_URL}icons/J2000_coord_sys.png`
+export const GSE_coord_icon = `${import.meta.env.BASE_URL}icons/GSE_coord_sys.png`
+export const HEE_coord_icon = `${import.meta.env.BASE_URL}icons/HEE_coord_sys.png`
+export const HAE_coord_icon = `${import.meta.env.BASE_URL}icons/HAE_coord_sys.png`
+export const SSE_coord_icon = `${import.meta.env.BASE_URL}icons/SSE_coord_sys.png`
+export const MSO_coord_icon = `${import.meta.env.BASE_URL}icons/MSO_coord_sys.png`
+import { coord_system_to_key } from './Orbit.js'
 
 const DBL_CLICK_TIME = 350
 const TT_OPEN_DELAY = 100
