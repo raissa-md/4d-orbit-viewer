@@ -11,6 +11,10 @@ import { z_axis_icon } from './camera_align.jsx'
 import { orthogonal_icon } from './function_bar.jsx'
 import { perspective_icon } from './function_bar.jsx'
 
+export const date_picker_image  = `${import.meta.env.BASE_URL}images/help/date_picker.png`
+export const sc_criteria_image  = `${import.meta.env.BASE_URL}images/help/sc_criteria.png`
+export const sc_selection_image = `${import.meta.env.BASE_URL}images/help/sc_selection.png`
+
 export const chooser_help =
 `
 # Main Menu Help
@@ -28,7 +32,7 @@ Use the Date and Time selection controls to select the starting day and time of 
 Use the Date and Time selection controls to select the ending day and time of the displayed time interval. The date and time chosen can be no earlier than the beginning of the displayed time interval.
 
 <div style="display:flex; flex-direction:column; align-items:center; font-style:italic">
-<img src="./src/help/date_picker.png" width=300>
+<img src="${date_picker_image}" width=300>
 Example of a date and time selection control
 </div>
 
@@ -39,7 +43,7 @@ The Observatories section allows you to select which spacecraft are displayed in
 The filter buttons determine which spacecraft appear in the list:
 
 <div style="display:flex; flex-direction:column; align-items:center; font-style:italic">
-<img src="./src/help/sc_criteria.png" width=300>
+<img src="${sc_criteria_image}" width=300>
 Spacecraft filter buttons
 </div>
 
@@ -52,7 +56,7 @@ Spacecraft filter buttons
 The spacecraft list shows all spacecraft matching the current filter. Each row in the list contains four columns:
 
 <div style="display:flex; flex-direction:column; align-items:center; font-style:italic">
-<img src="./src/help/sc_selection.png" width=300>
+<img src="${sc_selection_image}" width=300>
 Spacecraft selection
 </div>
 
