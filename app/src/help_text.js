@@ -1,16 +1,3 @@
-import { menu_icon } from './icon_bar.jsx'  
-import { export_icon } from './icon_bar.jsx'
-import { screenshot_icon } from './icon_bar.jsx'
-import { record_icon } from './icon_bar.jsx'
-import { options_icon } from './icon_bar.jsx'
-import { GSE_coord_icon } from './icon_bar.jsx'
-import { bookmark_icon } from './icon_bar.jsx'
-import { x_axis_icon } from './camera_align.jsx'
-import { y_axis_icon } from './camera_align.jsx'
-import { z_axis_icon } from './camera_align.jsx'
-import { orthogonal_icon } from './function_bar.jsx'
-import { perspective_icon } from './function_bar.jsx'
-
 export const chooser_help =
 `
 # Main Menu Help
@@ -111,7 +98,7 @@ This dialog window provides a general overview of the application and some tips 
 
 The 4D Orbit Viewer can plot the orbits of one or more of the more than 200 observatories maintained in the <a href="https://sscweb.gsfc.nasa.gov/sscweb_data_provenance.html">Satellite Situation Center (SSC) database</a>. Trajectories are displayed in a virtual 3-D environment and may be viewed relative to Earth, Mercury, Mars, Venus, the Sun, the Moon, and Sun-Earth Lagrange point 1.
 
-Click the 'menu' button, identified by the 'hamburger' icon <img src="${menu_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">, to open the main menu panel. From here, the desired time range and specific observatories can be selected. In addition to selecting observatories, the user may choose the color used to display each orbit and the shape used to represent each spacecraft’s position.
+Click the 'menu' button, identified by the 'hamburger' icon <img src="./src/images/menu_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">, to open the main menu panel. From here, the desired time range and specific observatories can be selected. In addition to selecting observatories, the user may choose the color used to display each orbit and the shape used to represent each spacecraft’s position.
 
 At the bottom of the display is the Time Selection/Animation control. This can be used to view spacecraft orbital positions at any point in the requested time range. Alternatively, pressing the play button advances the current display time at one of several selectable rates, animating the observatories along their orbits.
 
@@ -125,7 +112,7 @@ The Spacecraft Position Display can be hidden or revealed by the appropriate con
 
 ### Orbit Data Download
 
-To the right of the 'menu' button is the 'download' button <img src="${export_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. This button opens the Orbit Data Download dialog box. From here, the user can select one, several, or all of the currently displayed observatories and export their orbit data to a text document that can be viewed in a separate 'pop-up' window or saved to the user's local file system.
+To the right of the 'menu' button is the 'download' button <img src="./src/images/export_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. This button opens the Orbit Data Download dialog box. From here, the user can select one, several, or all of the currently displayed observatories and export their orbit data to a text document that can be viewed in a separate 'pop-up' window or saved to the user's local file system.
 
 Because displaying 'pop-up' windows and saving files to the local file system are browser-dependent, the actual behavior of this dialog box may vary depending on the user's local environment.
 
@@ -133,11 +120,11 @@ Because displaying 'pop-up' windows and saving files to the local file system ar
 
 ### Screenshots
 
-To the right of the 'download' button is the 'screenshot' button <img src="${screenshot_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking it opens the Screenshot dialog box. This dialog box allows the user to save a screenshot as a PNG image or open it in a new 'pop-up' window. The screenshot shows only observatories, orbits, and planets, not the controls. By default, the image has a white background. However, the user may choose one of 18 other colors.
+To the right of the 'download' button is the 'screenshot' button <img src="./src/images/screenshot_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking it opens the Screenshot dialog box. This dialog box allows the user to save a screenshot as a PNG image or open it in a new 'pop-up' window. The screenshot shows only observatories, orbits, and planets, not the controls. By default, the image has a white background. However, the user may choose one of 18 other colors.
 
 ### Video Capture
 
-To the right of the 'screenshot' button is the video recording button <img src="${record_icon}" style="width: 16px; height: 16px;">. Pressing the video recording button will capture up to 30 seconds of video. Pressing the button again will stop the recording and prompt the user to save the video file. As with screenshots, the video can be saved to the user's hard drive or viewed in a separate 'pop-up' window.
+To the right of the 'screenshot' button is the video recording button <img src="./src/images/record_btn.png" style="width: 16px; height: 16px;">. Pressing the video recording button will capture up to 30 seconds of video. Pressing the button again will stop the recording and prompt the user to save the video file. As with screenshots, the video can be saved to the user's hard drive or viewed in a separate 'pop-up' window.
 
 Normally, the video is saved as a WebM file, which is supported by most browsers. However, the application can optionally convert it to MP4. Video conversion is a resource-intensive process and may take some time to complete.
 
@@ -147,17 +134,17 @@ Because displaying 'pop-up' windows and saving files to the local file system ar
 
 ### Options
 
-To the right of the 'video capture' button is the 'options' button <img src="${options_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Options dialog box. This dialog box contains controls for setting most application options. These include the display’s background color, whether the Time Selection/Animation control is hidden, the size and position of the grid planes, and the color and style (wireframe or solid surface) of the magnetopause and bow shock fields, along with many other options.
+To the right of the 'video capture' button is the 'options' button <img src="./src/images/options_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Options dialog box. This dialog box contains controls for setting most application options. These include the display’s background color, whether the Time Selection/Animation control is hidden, the size and position of the grid planes, and the color and style (wireframe or solid surface) of the magnetopause and bow shock fields, along with many other options.
 
 * Note: Currently, options are not saved between sessions.
 
 ### Coordinate System Selection
 
-To the right of the 'options' button is the 'coordinate system selection' button <img src="${GSE_coord_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Coordinate System Selection dialog box. This dialog box allows the user to choose the coordinate system in which the observatories' positions are displayed. The available coordinate systems include geocentric, heliocentric, areocentric, and selenocentric systems.
+To the right of the 'options' button is the 'coordinate system selection' button <img src="./src/images/GSE_coord_sys.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Coordinate System Selection dialog box. This dialog box allows the user to choose the coordinate system in which the observatories' positions are displayed. The available coordinate systems include geocentric, heliocentric, areocentric, and selenocentric systems.
 
 ### Bookmarks
 
-To the right of the 'coordinate system selection' button is the 'bookmarks' button <img src="${bookmark_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Bookmarks dialog box. This dialog box creates a bookmark in the form of a URL that restarts the application with the currently selected observatories and time range. It can optionally copy the URL to the user's clipboard automatically.
+To the right of the 'coordinate system selection' button is the 'bookmarks' button <img src="./src/images/bookmark_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;">. Clicking this button opens the Bookmarks dialog box. This dialog box creates a bookmark in the form of a URL that restarts the application with the currently selected observatories and time range. It can optionally copy the URL to the user's clipboard automatically.
 
 ### Basic Camera Controls
 
@@ -176,7 +163,7 @@ The mouse can be used to orbit the camera or zoom in and out from the object of 
 
 ### Aligning the View to an Axis
 
-At the top center of the user interface, there are three buttons marked "X" <img src="${x_axis_icon}" style="width: 16px; height: 16px;">, "Y" <img src="${y_axis_icon}" style="width: 16px; height: 16px;">, and "Z" <img src="${z_axis_icon}" style="width: 16px; height: 16px;">. Each button aligns the camera with the indicated axis. For example, the "X" button aligns the camera with the X axis. Double-clicking any of these buttons or holding Alt while left-clicking aligns the camera with the given axis from the opposite direction.
+At the top center of the user interface, there are three buttons marked "X" <img src="./src/images/x_axis_icon.png" style="width: 16px; height: 16px;">, "Y" <img src="./src/images/y_axis_icon.png" style="width: 16px; height: 16px;">, and "Z" <img src="./src/images/z_axis_icon.png" style="width: 16px; height: 16px;">. Each button aligns the camera with the indicated axis. For example, the "X" button aligns the camera with the X axis. Double-clicking any of these buttons or holding Alt while left-clicking aligns the camera with the given axis from the opposite direction.
 
 ### Orthogonal View and Perspective View
 
@@ -184,7 +171,7 @@ The camera will be in the orthogonal view when the application is first started.
 
 At any time, the camera may be switched to the perspective view. When using the perspective view, objects that are farther from the camera will appear smaller than objects that are close to the camera. This adds the illusion of depth to the scene.
 
-Switching between the orthogonal <img src="${orthogonal_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;"> and perspective <img src="${perspective_icon}" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;"> views is done using a pair of icons on the right side of the display.
+Switching between the orthogonal <img src="./src/images/orthogonal_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;"> and perspective <img src="./src/images/perspective_icon.png" style="filter: invert(1) hue-rotate(180deg); width: 16px; height: 16px;"> views is done using a pair of icons on the right side of the display.
 
 ### Other Features
 

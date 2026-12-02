@@ -5,13 +5,13 @@ import { V_Tooltip } from './UI.jsx'
 import {TT_BGCOLOR } from './constants.js'
 import { SIDE_BUTTON_STYLE } from './constants.js'
 
-export const sun_icon = `${import.meta.env.BASE_URL}icons/sun_icon.png`
-export const moon_icon = `${import.meta.env.BASE_URL}icons/moon_icon.png`
-export const earth_icon = `${import.meta.env.BASE_URL}icons/earth_icon.png`
-export const mars_icon = `${import.meta.env.BASE_URL}icons/mars_icon.png`
-export const mercury_icon = `${import.meta.env.BASE_URL}icons/mercury_icon.png`
-export const venus_icon = `${import.meta.env.BASE_URL}icons/venus_icon.png`
-export const L1_icon = `${import.meta.env.BASE_URL}icons/L1_icon.png`
+import sun_icon from './images/sun_icon.png' 
+import moon_icon from './images/moon_icon.png' 
+import earth_icon from './images/earth_icon.png' 
+import mars_icon from './images/mars_icon.png' 
+import mercury_icon from './images/mercury_icon.png' 
+import venus_icon from './images/venus_icon.png' 
+import L1_icon from './images/L1_icon.png'
 
 class Target_Bar extends React.Component
     {

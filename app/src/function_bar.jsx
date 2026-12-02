@@ -2,16 +2,16 @@ import React from 'react'
 import { V_Button } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
 
-export const x_grid_icon = `${import.meta.env.BASE_URL}icons/x_grid_icon.png`
-export const y_grid_icon = `${import.meta.env.BASE_URL}icons/y_grid_icon.png`
-export const z_grid_icon = `${import.meta.env.BASE_URL}icons/z_grid_icon.png`
-export const magneto_icon = `${import.meta.env.BASE_URL}icons/magneto_icon.png`
-export const bowshock_icon = `${import.meta.env.BASE_URL}icons/bowshock_icon.png`
-export const orthogonal_icon = `${import.meta.env.BASE_URL}icons/orthogonal_icon.png`
-export const perspective_icon = `${import.meta.env.BASE_URL}icons/perspective_icon.png`
-export const ambient_on_icon = `${import.meta.env.BASE_URL}icons/ambient_light_on.png`
-export const ambient_off_icon = `${import.meta.env.BASE_URL}icons/ambient_light_off.png`
-export const terminator_icon = `${import.meta.env.BASE_URL}icons/terminator_icon.png`
+import x_grid_icon from './images/x_grid_icon.png' 
+import y_grid_icon from './images/y_grid_icon.png' 
+import z_grid_icon from './images/z_grid_icon.png' 
+import magneto_icon from './images/magneto_icon.png' 
+import bowshock_icon from './images/bowshock_icon.png' 
+import orthogonal_icon from './images/orthogonal_icon.png' 
+import perspective_icon from './images/perspective_icon.png' 
+import ambient_on_icon from './images/ambient_light_on.png'
+import ambient_off_icon from './images/ambient_light_off.png'
+import terminator_icon from './images/terminator_icon.png'
 
 import { PERSP_CAMERA } from './Orbit_Display'
 import { ORTHO_CAMERA } from './Orbit_Display' 
