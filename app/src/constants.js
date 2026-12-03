@@ -1,6 +1,6 @@
 export const TITLE = "4D Orbit Viewer"
 export const CODE_SORCERESS = "Raissa Woodland"
-export const BUILD = "0-2026.12.02.1536"
+export const BUILD = "0-2026.12.02.2256"
 export const BUILD_DATE = "December 2, 2026"
 // Use npm run build to build
 
@@ -44,6 +44,7 @@ const def_button_width  = root_style.getPropertyValue("--button-req-width").trim
 
 // const def_button_height = "48px"
 // const def_button_width  = "48px"
+
 
 export const DEF_GRID_SIZE = 20 
 export const DEF_GRID_SCALE = 1
