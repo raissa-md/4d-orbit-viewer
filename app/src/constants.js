@@ -45,7 +45,6 @@ const def_button_width  = root_style.getPropertyValue("--button-req-width").trim
 // const def_button_height = "48px"
 // const def_button_width  = "48px"
 
-
 export const DEF_GRID_SIZE = 20 
 export const DEF_GRID_SCALE = 1
 export const DEF_GRID_OFFSET = 0 
