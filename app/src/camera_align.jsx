@@ -3,21 +3,22 @@ import { V_Button } from './UI.jsx'
 import { V_Dropdown } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
 import { Dropdown } from 'antd'
+import { ICON_BASE } from './iconBase.js';
 
-export const x_axis_icon = `${import.meta.env.BASE_URL}icons/x_axis_icon.png`
-export const y_axis_icon = `${import.meta.env.BASE_URL}icons/y_axis_icon.png`
-export const z_axis_icon = `${import.meta.env.BASE_URL}icons/z_axis_icon.png`
+export const x_axis_icon = `${ICON_BASE}icons/x_axis_icon.png`
+export const y_axis_icon = `${ICON_BASE}icons/y_axis_icon.png`
+export const z_axis_icon = `${ICON_BASE}icons/z_axis_icon.png`
 
-export const alt_x_axis_icon = `${import.meta.env.BASE_URL}icons/alt_x_axis_icon.png`
-export const alt_y_axis_icon = `${import.meta.env.BASE_URL}icons/alt_y_axis_icon.png`
-export const alt_z_axis_icon = `${import.meta.env.BASE_URL}icons/alt_z_axis_icon.png`
+export const alt_x_axis_icon = `${ICON_BASE}icons/alt_x_axis_icon.png`
+export const alt_y_axis_icon = `${ICON_BASE}icons/alt_y_axis_icon.png`
+export const alt_z_axis_icon = `${ICON_BASE}icons/alt_z_axis_icon.png`
 
-export const plus_x_icon = `${import.meta.env.BASE_URL}icons/plus_x.png`
-export const minus_x_icon = `${import.meta.env.BASE_URL}icons/minus_x.png`
-export const plus_y_icon = `${import.meta.env.BASE_URL}icons/plus_y.png`
-export const minus_y_icon = `${import.meta.env.BASE_URL}icons/minus_y.png`
-export const plus_z_icon = `${import.meta.env.BASE_URL}icons/plus_z.png`
-export const minus_z_icon = `${import.meta.env.BASE_URL}icons/minus_z.png`
+export const plus_x_icon = `${ICON_BASE}icons/plus_x.png`
+export const minus_x_icon = `${ICON_BASE}icons/minus_x.png`
+export const plus_y_icon = `${ICON_BASE}icons/plus_y.png`
+export const minus_y_icon = `${ICON_BASE}icons/minus_y.png`
+export const plus_z_icon = `${ICON_BASE}icons/plus_z.png`
+export const minus_z_icon = `${ICON_BASE}icons/minus_z.png`
 
 
 import { TOP_BUTTON_STYLE } from './constants.js'

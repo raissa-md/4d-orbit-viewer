@@ -1,17 +1,18 @@
 import React from 'react'
 import { V_Button } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
+import { ICON_BASE } from './iconBase.js';
 
 import {TT_BGCOLOR } from './constants.js'
 import { SIDE_BUTTON_STYLE } from './constants.js'
 
-export const sun_icon = `${import.meta.env.BASE_URL}icons/sun_icon.png`
-export const moon_icon = `${import.meta.env.BASE_URL}icons/moon_icon.png`
-export const earth_icon = `${import.meta.env.BASE_URL}icons/earth_icon.png`
-export const mars_icon = `${import.meta.env.BASE_URL}icons/mars_icon.png`
-export const mercury_icon = `${import.meta.env.BASE_URL}icons/mercury_icon.png`
-export const venus_icon = `${import.meta.env.BASE_URL}icons/venus_icon.png`
-export const L1_icon = `${import.meta.env.BASE_URL}icons/L1_icon.png`
+export const sun_icon = `${ICON_BASE}icons/sun_icon.png`
+export const moon_icon = `${ICON_BASE}icons/moon_icon.png`
+export const earth_icon = `${ICON_BASE}icons/earth_icon.png`
+export const mars_icon = `${ICON_BASE}icons/mars_icon.png`
+export const mercury_icon = `${ICON_BASE}icons/mercury_icon.png`
+export const venus_icon = `${ICON_BASE}icons/venus_icon.png`
+export const L1_icon = `${ICON_BASE}icons/L1_icon.png`
 
 class Target_Bar extends React.Component
     {
