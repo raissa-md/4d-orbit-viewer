@@ -1,107 +1,99 @@
+// src/mcp-main.jsx
+// Reconstructed from the deployed dist-mcp bundle, with the MCP-parameter fix applied.
+// Lines marked "KEEP" should match whatever your current file has (import paths / names).
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { App, PostMessageTransport, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } from '@modelcontextprotocol/ext-apps'
-import '@fontsource/sora/500.css'
-import '@fontsource/sora/600.css'
-import '@fontsource/sora/700.css'
-import '@fontsource/source-sans-3/400.css'
-import '@fontsource/source-sans-3/500.css'
-import '@fontsource/source-sans-3/600.css'
-import '@fontsource/source-sans-3/700.css'
-import '@fontsource/jetbrains-mono/400.css'
-import '@fontsource/jetbrains-mono/500.css'
-import './index.css'
-import AppComponent from './App.jsx'
+import {
+  App,
+  PostMessageTransport,          // KEEP: whatever transport you pass to app.connect() today
+  applyDocumentTheme,            // KEEP: your current theme/style/font helpers
+  applyHostStyleVariables,
+  applyHostFonts,
+} from '@modelcontextprotocol/ext-apps'
+import Root from './App.jsx'     // KEEP: your current root component import
 
-// Detect if we're running as an MCP App (sandboxed iframe with null origin)
-const isMcpApp = window.location.origin === 'null'
+/* global __MCP_APP__ */
+// CHANGED: was `window.location.origin === "null"`, which is false in Claude
+// (the frame origin is https://<hash>.claudemcpcontent.com).
+// __MCP_APP__ is defined only in vite.config.mcp.js.
+const isMcpApp = typeof __MCP_APP__ !== 'undefined' && __MCP_APP__
 
+// NEW: convert ISO "2026-12-01T00:00:00Z" to the compact "20261201T000000Z" your date parser expects
+const isoToCompact = (s) =>
+  s && s.includes('-') ? s.replace(/[-:]/g, '').replace(/\.\d+/, '') : s
+
+// NEW: map tool arguments / structuredContent to the keys the viewer already reads
+function normalize(p = {}) {
+  const obs = p.observatories ?? p.spacecraft
+  return {
+    start: isoToCompact(p.start),
+    stop: isoToCompact(p.stop ?? p.end),
+    spacecraft: Array.isArray(obs) ? obs.join(';') : obs,
+  }
+}
+
+// CHANGED: wait for the tool result before returning,
+// instead of returning {} immediately after connect()
 async function initMcpApp() {
-  const app = new App({
-    name: '4D Orbit Viewer',
-    version: '1.0.0'
+  const app = new App({ name: '4D Orbit Viewer', version: '1.0.0' })
+
+  let fromInput = null
+  const fromResult = new Promise((resolve) => {
+    app.ontoolinput = (n) => {
+      console.log('MCP App: Received tool input', n)
+      fromInput = normalize(n.arguments)
+    }
+    app.ontoolresult = (n) => {
+      console.log('MCP App: Received tool result', n)
+      resolve(normalize(n.structuredContent ?? {}))
+    }
   })
 
-  // Store app parameters
-  let appParams = {}
-
-  // Register handlers BEFORE connect()
-  app.ontoolinput = (input) => {
-    console.log('MCP App: Received tool input', input)
-    appParams = input.arguments || {}
-    // Update the app with new parameters if needed
-    if (window.updateOrbitViewerParams) {
-      window.updateOrbitViewerParams(appParams)
-    }
-  }
-
-  app.ontoolresult = (result) => {
-    console.log('MCP App: Received tool result', result)
-    if (result.structuredContent) {
-      appParams = result.structuredContent
-      if (window.updateOrbitViewerParams) {
-        window.updateOrbitViewerParams(appParams)
-      }
-    }
-  }
-
-  app.onhostcontextchanged = (ctx) => {
-    console.log('MCP App: Host context changed', ctx)
-    if (ctx.theme) {
-      applyDocumentTheme(ctx.theme)
-    }
-    if (ctx.styles?.variables) {
-      applyHostStyleVariables(ctx.styles.variables)
-    }
-    if (ctx.styles?.css?.fonts) {
-      applyHostFonts(ctx.styles.css.fonts)
-    }
-    if (ctx.safeAreaInsets) {
-      const { top, right, bottom, left } = ctx.safeAreaInsets
+  // KEEP: unchanged from your current file
+  app.onhostcontextchanged = (n) => {
+    console.log('MCP App: Host context changed', n)
+    if (n.theme) applyDocumentTheme(n.theme)
+    if (n.styles?.variables) applyHostStyleVariables(n.styles.variables)
+    if (n.styles?.css?.fonts) applyHostFonts(n.styles.css.fonts)
+    if (n.safeAreaInsets) {
+      const { top, right, bottom, left } = n.safeAreaInsets
       document.body.style.padding = `${top}px ${right}px ${bottom}px ${left}px`
     }
   }
-
   app.onteardown = async () => {
     console.log('MCP App: Teardown requested')
     return {}
   }
 
-  await app.connect(new PostMessageTransport())
-
-  // Store the app instance globally for potential use
+  await app.connect(new PostMessageTransport())   // KEEP: your existing connect line
   window.mcpApp = app
 
-  return appParams
+  // Use the tool result; fall back to the tool input if no result arrives within 5 seconds
+  const timeout = new Promise((r) => setTimeout(() => r(fromInput ?? {}), 5000))
+  return Promise.race([fromResult, timeout])
 }
 
-async function initStandaloneApp() {
-  // Parse URL parameters for standalone mode
-  const params = Object.fromEntries(new URL(location.href).searchParams)
-  return params
+// KEEP: non-MCP path (unchanged)
+async function getUrlParams() {
+  return Object.fromEntries(new URL(location.href).searchParams)
 }
 
-async function main() {
+async function init() {
   try {
     console.log('4D Orbit Viewer initializing...', { isMcpApp })
-
-    const params = isMcpApp ? await initMcpApp() : await initStandaloneApp()
-
-    // Store params globally so the app can access them
+    const params = isMcpApp ? await initMcpApp() : await getUrlParams()
     window.orbitViewerParams = params
     window.isMcpApp = isMcpApp
-
     console.log('4D Orbit Viewer initialized with params:', params)
-
-    // Render the React app
     createRoot(document.getElementById('root')).render(
       <StrictMode>
-        <AppComponent />
-      </StrictMode>,
+        <Root />
+      </StrictMode>
     )
-  } catch (error) {
-    console.error('Failed to initialize 4D Orbit Viewer:', error)
+  } catch (err) {
+    console.error('Failed to initialize 4D Orbit Viewer:', err)
   }
 }
 
-main().catch(console.error)
+init().catch(console.error)

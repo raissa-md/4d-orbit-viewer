@@ -79,6 +79,22 @@ export const MAX_DATASET_PRIORITY = 1000
 //https://sscweb-dev.sci.gsfc.nasa.gov/4dorbit/?start=20040701T000000Z&stop=20040703T000000Z&spacecraft=goes9
 
 
+// Parse compact UTC times like "20261201T000000Z" (or "20261201") into a ms timestamp.
+// Equivalent to the viewer's original date parser.
+function parseCompactTime(t) {
+  if (!t) return null;
+  const year  = parseInt(t.substring(0, 4), 10);
+  const month = parseInt(t.substring(4, 6), 10) - 1;
+  const day   = parseInt(t.substring(6, 8), 10);
+  let h = 0, m = 0, s = 0;
+  if (t.length >= 15 && t.substring(8, 9) === 'T') {
+    h = parseInt(t.substring(9, 11), 10);
+    m = parseInt(t.substring(11, 13), 10);
+    s = parseInt(t.substring(13, 15), 10);
+  }
+  return new Date(Date.UTC(year, month, day, h, m, s, 0)).getTime();
+}
+
 // Note: Lower numbers have priority over higher numbers. 
 // So a dataset with priority 1 will be selected over a dataset with
 // priority 2 if both match the current time range.
@@ -2747,11 +2763,20 @@ class Base_Layout extends React.Component
 
     componentDidMount ()
         {
-        const has_seen_menu = localStorage.getItem ("has_seen_menu")
+        let has_seen_menu = null
+        try {
+            has_seen_menu = localStorage.getItem ("has_seen_menu")
+        } catch (e) {
+            // sandboxed iframe (e.g., MCP App in Claude Desktop): storage unavailable
+        }
 
         if  (! has_seen_menu)
             {
-            localStorage.setItem ("has_seen_menu", "true")
+            try {
+                localStorage.setItem ("has_seen_menu", "true")
+            } catch (e) {
+               // ignore: can't persist in sandbox
+            }
             }
 
         const open_on_start = (has_seen_menu || this.props.request.length > 0)? false : true
@@ -2908,6 +2933,7 @@ class Manager extends React.Component
 
         const default_interval  = this.props.interval ? this.props.interval : 1 ;
 
+/*
         const query = window.location.search
         const params = new URLSearchParams (query)
 
@@ -2915,6 +2941,14 @@ class Manager extends React.Component
         const stop = date_param_to_epoch (params.get ('stop'))
         const sc = params.get ('sc')
         const spacecraft= params.get ('spacecraft')
+*/
+        const params = window.isMcpApp
+          ? new URLSearchParams(window.orbitViewerParams ?? {})
+          : new URLSearchParams(window.location.search);
+        const start = parseCompactTime(params.get('start'));
+        const stop  = parseCompactTime(params.get('stop'));
+        const sc    = params.get('sc');
+        const spacecraft = params.get('spacecraft');
 
         const t0 = (start && stop && start < stop) ? start : default_start_time (default_interval)
         const t1 = (start && stop && start < stop) ? stop : default_end_time ()

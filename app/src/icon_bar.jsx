@@ -2,6 +2,7 @@ import React from 'react'
 import { V_Button } from './UI.jsx'
 import { V_Tooltip } from './UI.jsx'
 import { V_Dropdown } from './UI.jsx'
+import { ICON_BASE } from './iconBase.js';
 
 import nasa_logo from './images/nasa-logo-96.png'
 import spdf_icon from './images/SPDF_worm_logo_blue2.png'
@@ -14,24 +15,24 @@ import { TITLE } from './constants.js'
 import { BUILD } from './constants.js'
 import { V3DSpace } from './App';
 
-export const record_rdy_icon = `${import.meta.env.BASE_URL}icons/record_rdy_btn.png`
-export const record_icon = `${import.meta.env.BASE_URL}icons/record_btn.png`
-export const options_icon = `${import.meta.env.BASE_URL}icons/options_icon.png`
-export const screenshot_icon = `${import.meta.env.BASE_URL}icons/screenshot_icon.png`
-export const help_icon = `${import.meta.env.BASE_URL}icons/help_icon.png`
-export const menu_icon = `${import.meta.env.BASE_URL}icons/menu_icon.png`
-export const bookmark_icon = `${import.meta.env.BASE_URL}icons/bookmark_icon.png`
-export const export_icon = `${import.meta.env.BASE_URL}icons/export_icon.png`
-export const GEO_coord_icon = `${import.meta.env.BASE_URL}icons/GEO_coord_sys.png`
-export const SM_coord_icon = `${import.meta.env.BASE_URL}icons/SM_coord_sys.png`
-export const GSM_coord_icon = `${import.meta.env.BASE_URL}icons/GSM_coord_sys.png`
-export const GEI_coord_icon = `${import.meta.env.BASE_URL}icons/GEI_coord_sys.png`
-export const J2000_coord_icon = `${import.meta.env.BASE_URL}icons/J2000_coord_sys.png`
-export const GSE_coord_icon = `${import.meta.env.BASE_URL}icons/GSE_coord_sys.png`
-export const HEE_coord_icon = `${import.meta.env.BASE_URL}icons/HEE_coord_sys.png`
-export const HAE_coord_icon = `${import.meta.env.BASE_URL}icons/HAE_coord_sys.png`
-export const SSE_coord_icon = `${import.meta.env.BASE_URL}icons/SSE_coord_sys.png`
-export const MSO_coord_icon = `${import.meta.env.BASE_URL}icons/MSO_coord_sys.png`
+export const record_rdy_icon = `${ICON_BASE}icons/record_rdy_btn.png`
+export const record_icon = `${ICON_BASE}icons/record_btn.png`
+export const options_icon = `${ICON_BASE}icons/options_icon.png`
+export const screenshot_icon = `${ICON_BASE}icons/screenshot_icon.png`
+export const help_icon = `${ICON_BASE}icons/help_icon.png`
+export const menu_icon = `${ICON_BASE}icons/menu_icon.png`
+export const bookmark_icon = `${ICON_BASE}icons/bookmark_icon.png`
+export const export_icon = `${ICON_BASE}icons/export_icon.png`
+export const GEO_coord_icon = `${ICON_BASE}icons/GEO_coord_sys.png`
+export const SM_coord_icon = `${ICON_BASE}icons/SM_coord_sys.png`
+export const GSM_coord_icon = `${ICON_BASE}icons/GSM_coord_sys.png`
+export const GEI_coord_icon = `${ICON_BASE}icons/GEI_coord_sys.png`
+export const J2000_coord_icon = `${ICON_BASE}icons/J2000_coord_sys.png`
+export const GSE_coord_icon = `${ICON_BASE}icons/GSE_coord_sys.png`
+export const HEE_coord_icon = `${ICON_BASE}icons/HEE_coord_sys.png`
+export const HAE_coord_icon = `${ICON_BASE}icons/HAE_coord_sys.png`
+export const SSE_coord_icon = `${ICON_BASE}icons/SSE_coord_sys.png`
+export const MSO_coord_icon = `${ICON_BASE}icons/MSO_coord_sys.png`
 import { coord_system_to_key } from './Orbit.js'
 
 const DBL_CLICK_TIME = 350
