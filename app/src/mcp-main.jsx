@@ -36,7 +36,7 @@ function normalize(p = {}) {
 // CHANGED: wait for the tool result before returning,
 // instead of returning {} immediately after connect()
 async function initMcpApp() {
-  const app = new App({ name: '4D Orbit Viewer', version: '1.0.0' })
+  const app = new App({ name: '4D Orbit Viewer', version: '1.0.1' }, {}, { autoResize: false })
 
   let fromInput = null
   const fromResult = new Promise((resolve) => {
@@ -46,6 +46,8 @@ async function initMcpApp() {
     }
     app.ontoolresult = (n) => {
       console.log('MCP App: Received tool result', n)
+      let sc = n.structuredContent ?? {}
+      if (sc.structuredContent) sc = sc.structuredContent   // tolerate a double-wrapped result
       resolve(normalize(n.structuredContent ?? {}))
     }
   })
@@ -53,6 +55,7 @@ async function initMcpApp() {
   // KEEP: unchanged from your current file
   app.onhostcontextchanged = (n) => {
     console.log('MCP App: Host context changed', n)
+/*
     if (n.theme) applyDocumentTheme(n.theme)
     if (n.styles?.variables) applyHostStyleVariables(n.styles.variables)
     if (n.styles?.css?.fonts) applyHostFonts(n.styles.css.fonts)
@@ -60,6 +63,7 @@ async function initMcpApp() {
       const { top, right, bottom, left } = n.safeAreaInsets
       document.body.style.padding = `${top}px ${right}px ${bottom}px ${left}px`
     }
+*/
   }
   app.onteardown = async () => {
     console.log('MCP App: Teardown requested')
